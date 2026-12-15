@@ -11,9 +11,9 @@ import java.util.Scanner;
  * Return the minimum number of deletions it would take to remove both the minimum and maximum element from the array.
  * <p>
  * Constraints:
- *  1 <= nums.length <= 105
- *  -105 <= nums[i] <= 105
- *  The integers in nums are distinct.
+ * 1 <= nums.length <= 105
+ * -105 <= nums[i] <= 105
+ * The integers in nums are distinct.
  * <p>
  * Input sample
  * [2, 10, 7, 5, 4, 1, 8, 6]
@@ -30,7 +30,7 @@ public class RemoveMinMaxFromArray {
             numbers[i] = sc.nextInt();
         }
 
-        int ans = minimumDeletions( numbers);
+        int ans = minimumDeletions(numbers);
         System.out.println(ans);
     }
 
@@ -58,6 +58,22 @@ public class RemoveMinMaxFromArray {
         }
         int left = maxPosition > minPosition ? minPosition : maxPosition;
         int right = maxPosition > minPosition ? maxPosition : minPosition;
-        return (left + 1) + (numbers.length - right);
+        int dist1 = left + 1;
+        int dist2 = right - left + 1;
+        int dist3 = numbers.length - right;
+
+        int headMiddle = dist1 + dist2 - 1;
+        int middleTail = dist2 + dist3 - 1;
+        int headTail = dist1 + dist3;
+
+        if (headMiddle <= middleTail && headMiddle <= headTail) {
+            return headMiddle;
+        }
+
+        if (middleTail <= headMiddle && middleTail <= headTail) {
+            return middleTail;
+        }
+
+        return headTail;
     }
 }
