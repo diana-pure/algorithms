@@ -1,3 +1,4 @@
+import practice.BuyTwo;
 
 public class BuyTwoTest {
 

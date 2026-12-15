@@ -1,7 +1,9 @@
+import practice.leetcode.BuyPenAndPencil;
+
 void main() {
-//    BinarySearch.search();
-//    CafesOnRoad.readAndRun();
-//    BuyTwo.howMany();
+//    binary.BinarySearch.search();
+//    binary.CafesOnRoad.readAndRun();
+//    practice.BuyTwo.howMany();
     BuyPenAndPencil.waysToBuyPensPencils(20, 10, 5);
-//    CafesOnRoad.readAndRun();
+//    binary.CafesOnRoad.readAndRun();
 }

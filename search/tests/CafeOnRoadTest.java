@@ -1,3 +1,5 @@
+import binary.CafesOnRoad;
+
 public class CafeOnRoadTest {
 
     public static void main(String[] args) {
