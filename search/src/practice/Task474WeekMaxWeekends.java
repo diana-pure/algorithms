@@ -36,6 +36,15 @@ public class Task474WeekMaxWeekends {
     }
 
     public static int run(int year, int workTotal, int work) {
-        return 0;
+        if (year == workTotal) {
+            return 0;
+        }
+        int holidays = 0;
+        int minWeeks = workTotal / work;
+        int workTail = workTotal % work;
+        int longWeek = (year - workTail) / minWeeks;
+        holidays = longWeek - work;
+        //bin search 0 .. maxWeeks
+        return holidays;
     }
 }
