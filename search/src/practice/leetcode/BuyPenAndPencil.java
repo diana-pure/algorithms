@@ -1,4 +1,4 @@
-import java.util.Scanner;
+package practice.leetcode;
 
 /**
  * You are given an integer total indicating the amount of money you have. You are also given two integers cost1 and cost2

@@ -1,3 +1,4 @@
+import practice.Task472;
 
 public class Task472Test {
 
