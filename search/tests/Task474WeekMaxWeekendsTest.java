@@ -3,9 +3,20 @@ import practice.Task474WeekMaxWeekends;
 public class Task474WeekMaxWeekendsTest {
 
     public static void main(String[] args) {
-        test11();
-        test8();
+        test1();
+        test2();
         test3();
+        test4();
+        test5();
+        test6();
+        test7();
+        test8();
+        test9();
+        test10();
+        test11();
+        test12();
+        test13();
+        test14();
     }
 
     public static void test1() {
@@ -134,6 +145,42 @@ public class Task474WeekMaxWeekendsTest {
         long oldWeekDays = 1_000_000_000_000_000_000L - 1;
 
         long expected = 0;
+        var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
+        System.out.println("expected=" + expected + ", result=" + result);
+        System.out.println("expected == result: " + (expected == result));
+        System.out.println();
+    }
+
+    public static void test12() {
+        long yearDays = 25;
+        long minWorkDays = 13;
+        long oldWeekDays = 4;
+
+        long expected = 4;
+        var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
+        System.out.println("expected=" + expected + ", result=" + result);
+        System.out.println("expected == result: " + (expected == result));
+        System.out.println();
+    }
+
+    public static void test13() {
+        long yearDays = 25;
+        long minWorkDays = 16;
+        long oldWeekDays = 4;
+
+        long expected = 3;
+        var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
+        System.out.println("expected=" + expected + ", result=" + result);
+        System.out.println("expected == result: " + (expected == result));
+        System.out.println();
+    }
+
+    public static void test14() {
+        long yearDays = 25;
+        long minWorkDays = 15;
+        long oldWeekDays = 4;
+
+        long expected = 3;
         var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
         System.out.println("expected=" + expected + ", result=" + result);
         System.out.println("expected == result: " + (expected == result));

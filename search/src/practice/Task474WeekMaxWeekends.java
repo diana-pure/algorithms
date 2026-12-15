@@ -45,6 +45,7 @@ public class Task474WeekMaxWeekends {
             long middle = lower + (upper - lower) / 2;
             long c = checkHolidays(yearDays, workDaysTotal, workDaysInWeek, middle);
             if (c == 0) {
+                upper = middle;
                 break;
             }
             if (c < 0) {
@@ -57,10 +58,25 @@ public class Task474WeekMaxWeekends {
         return upper;
     }
 
-    public static long checkHolidays(long yearDays, long workDaysTotal, long workDaysInWeek, long holidayDaysInWeek) {
-        long fullWeeksInYear = yearDays / (workDaysInWeek + holidayDaysInWeek);
-        long yearTailDays = yearDays % (workDaysInWeek + holidayDaysInWeek);
-        long workTailDays = workDaysTotal - workDaysInWeek * fullWeeksInYear;
-        return yearTailDays - workTailDays;
+    public static long checkHolidays(long yearDays, long workDaysTotalRequired, long workDaysInWeek, long holidayDaysInWeek) {
+        long newWeek = workDaysInWeek + holidayDaysInWeek; //4 + 3 = 7
+        long weekNumber = yearDays / newWeek; // 25 / 7 = 3
+        long yearTail = yearDays % newWeek; //25 % 7 = 4
+        long availToWork = yearTail > workDaysInWeek ? workDaysInWeek : yearTail;
+        long workDays = weekNumber * workDaysInWeek  + availToWork ; // 3 * 7 + 4 = 25
+        long workingMore = workDays - workDaysTotalRequired; // 0 ok, > 0 ok, < 0 less holi
+        return workingMore;
     }
 }
+
+//(4 + 1) + 4 + 1 + 4 + 1 + 4 + 1 + 4 + [1] -> 20 + 5
+//(4 + 2) + 4 + 2 + 4 + 2 + 4 + 2 + [1] -> 17 + 8
+//(4 + 3) + 4 + 3 + 4 + 3 + [4] -> 16 + 9
+//(4 + 4) + 4 + 4 + 4 + 4 + [1] -> 13 + 12
+
+//3 ok, 4 not ok
+
+// (4 + 5) + (4 + 5) + (4 + 3) -> 12 + 13
+// (4 + 4) + (4 + 4) + (4 + 4) + 1 -> 13 + 12
+// (4 + 3) + (4 + 3) + (4 + 3) + 4 -> 16 + 9
+// (4 + 2) + (4 + 2) + (4 + 2) + (4 + 2) + 1 -> 17 + 8
