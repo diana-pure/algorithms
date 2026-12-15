@@ -3,8 +3,8 @@ import practice.Task474WeekMaxWeekends;
 public class Task474WeekMaxWeekendsTest {
 
     public static void main(String[] args) {
-        test5();
-        test6();
+        test11();
+        test8();
         test3();
     }
 
@@ -67,12 +67,73 @@ public class Task474WeekMaxWeekendsTest {
         System.out.println("expected == result: " + (expected == result));
         System.out.println();
     }
+
     public static void test6() {
-        long yearDays = 1000000000002L;
-        long minWorkDays = 1000000000001L;
-        long oldWeekDays = 1000000000000L;
+        long yearDays = 1_000_000_000_002L;
+        long minWorkDays = 1_000_000_000_001L;
+        long oldWeekDays = 1_000_000_000_000L;
 
         long expected = 1;
+        var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
+        System.out.println("expected=" + expected + ", result=" + result);
+        System.out.println("expected == result: " + (expected == result));
+        System.out.println();
+    }
+
+    public static void test7() {
+        long yearDays = 12;
+        long minWorkDays = 10;
+        long oldWeekDays = 5;
+
+        long expected = 1;
+        var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
+        System.out.println("expected=" + expected + ", result=" + result);
+        System.out.println("expected == result: " + (expected == result));
+        System.out.println();
+    }
+
+    public static void test8() {
+        long yearDays = 11;
+        long minWorkDays = 10;
+        long oldWeekDays = 5;
+
+        long expected = 1;
+        var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
+        System.out.println("expected=" + expected + ", result=" + result);
+        System.out.println("expected == result: " + (expected == result));
+        System.out.println();
+    }
+
+    public static void test9() {
+        long yearDays = 1_000_000_000_000_000_000L;
+        long minWorkDays = 1_000_000_000_000_000_000L - 1;
+        long oldWeekDays = 1_000_000_000_000_000_000L - 2;
+
+        long expected = 1;
+        var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
+        System.out.println("expected=" + expected + ", result=" + result);
+        System.out.println("expected == result: " + (expected == result));
+        System.out.println();
+    }
+
+    public static void test10() {
+        long yearDays = 1_000_000_000_000_000_000L;
+        long minWorkDays = 1_000_000L - 1;
+        long oldWeekDays = 1_0;
+
+        long expected = 999999999999000001L;
+        var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
+        System.out.println("expected=" + expected + ", result=" + result);
+        System.out.println("expected == result: " + (expected == result));
+        System.out.println();
+    }
+
+    public static void test11() {
+        long yearDays = 1_000_000_000_000_000_000L;
+        long minWorkDays = 1_000_000_000_000_000_000L;
+        long oldWeekDays = 1_000_000_000_000_000_000L - 1;
+
+        long expected = 0;
         var result = Task474WeekMaxWeekends.run(yearDays, minWorkDays, oldWeekDays);
         System.out.println("expected=" + expected + ", result=" + result);
         System.out.println("expected == result: " + (expected == result));
