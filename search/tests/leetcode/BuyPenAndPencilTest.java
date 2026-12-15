@@ -1,3 +1,5 @@
+package leetcode;
+
 import practice.leetcode.BuyPenAndPencil;
 
 public class BuyPenAndPencilTest {
