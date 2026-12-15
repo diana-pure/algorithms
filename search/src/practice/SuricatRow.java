@@ -39,7 +39,7 @@ public class SuricatRow {
         for (int i = 0; i < n; i++) {
             row[i] = sc.nextInt();
         }
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < k; i++) {
             suri[i] = sc.nextInt();
         }
         int[] ans = run(row, suri);
