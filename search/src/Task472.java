@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 /**
  * Дан массив из n различных чисел. Какое расстояние между минимальным и максимальным из них,
  * а именно сколько чисел в массиве лежат между минимумом и максимумом?
@@ -12,4 +14,34 @@
  * 0
  */
 public class Task472 {
+
+    public static void read() {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] numbers = new int[n];
+        for (int i = 0; i < n; i++) {
+            numbers[i] = sc.nextInt();
+        }
+
+        int ans = run(n, numbers);
+        System.out.println(ans);
+    }
+
+    public static int run(int n, int[] numbers) {
+        int min = Integer.MAX_VALUE;
+        int minPosition = 0;
+        int max = Integer.MIN_VALUE;
+        int maxPosition = 0;
+        for (int i = 0; i < n; i++) {
+            if (numbers[i] < min) {
+                min = numbers[i];
+                minPosition = i;
+            }
+            if (numbers[i] > max) {
+                max = numbers[i];
+                maxPosition = i;
+            }
+        }
+        return maxPosition - minPosition - 1;
+    }
 }
