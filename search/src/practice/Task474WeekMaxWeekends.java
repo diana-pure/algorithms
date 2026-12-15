@@ -20,7 +20,7 @@ import java.util.Scanner;
  * <p>
  * Программа получает на вход три целых числа N, M, w, записанных в одной строке через пробел.
  * N — количество дней в году, M — минимальное общее число рабочих дней в году, w — число рабочих дней в одной неделе.
- * 1⩽N⩽10^18, 1 ⩽ M ⩽ N 1⩽M⩽N, 1 ⩽ w < M 1⩽w<M.
+ * 1⩽N⩽10^18, 1⩽M⩽N, 1⩽w<M.
  * <p>
  * Программа должна вывести одно целое число — максимальное число выходных дней, которое можно добавить в неделю так,
  * что общее число рабочих дней в году будет не менее M.
@@ -28,22 +28,22 @@ import java.util.Scanner;
 public class Task474WeekMaxWeekends {
     public static void read() {
         var scanner = new Scanner(System.in);
-        int n = scanner.nextInt();
-        int m = scanner.nextInt();
-        int w = scanner.nextInt();
-        var result = run(n, m, w);
+        long n = scanner.nextLong();
+        long m = scanner.nextLong();
+        long w = scanner.nextLong();
+        long result = run(n, m, w);
         System.out.println(result);
     }
 
-    public static int run(int yearDays, int workDaysTotal, int workDaysInWeek) {
+    public static long run(long yearDays, long workDaysTotal, long workDaysInWeek) {
         if (yearDays == workDaysTotal) {
             return 0;
         }
-        int lower = 0;
-        int upper = yearDays - workDaysTotal;
+        long lower = 0;
+        long upper = yearDays - workDaysTotal;
         do {
-            int middle = lower + (upper - lower) / 2;
-            int c = checkHolidays(yearDays, workDaysTotal, workDaysInWeek, middle);
+            long middle = lower + (upper - lower) / 2;
+            long c = checkHolidays(yearDays, workDaysTotal, workDaysInWeek, middle);
             if (c == 0) {
                 break;
             }
@@ -57,10 +57,10 @@ public class Task474WeekMaxWeekends {
         return upper;
     }
 
-    public static int checkHolidays(int yearDays, int workDaysTotal, int workDaysInWeek, int holidayDaysInWeek) {
-        int fullWeeksInYear = yearDays / (workDaysInWeek + holidayDaysInWeek);
-        int yearTailDays = yearDays % (workDaysInWeek + holidayDaysInWeek);
-        int workTailDays = workDaysTotal - workDaysInWeek * fullWeeksInYear;
+    public static long checkHolidays(long yearDays, long workDaysTotal, long workDaysInWeek, long holidayDaysInWeek) {
+        long fullWeeksInYear = yearDays / (workDaysInWeek + holidayDaysInWeek);
+        long yearTailDays = yearDays % (workDaysInWeek + holidayDaysInWeek);
+        long workTailDays = workDaysTotal - workDaysInWeek * fullWeeksInYear;
         return yearTailDays - workTailDays;
     }
 }
