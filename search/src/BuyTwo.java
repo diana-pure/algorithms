@@ -21,9 +21,13 @@ public class BuyTwo {
         int a = sc.nextInt();
         int b = sc.nextInt();
 
+        long ans = howMany(s, a, b);
+        System.out.println(ans);
+    }
+
+    public static long howMany(int s, int a, int b) {
         if ((a > s) && (b > s)) {
-            System.out.println("0");
-            return;
+            return 0L;
         }
         int counter = 0;
         if (a + b > s) {
@@ -33,8 +37,7 @@ public class BuyTwo {
             if (((s % b) == 0)) {
                 counter++;
             }
-            System.out.println(counter);
-            return;
+            return counter;
 
         }
         int aLevel = s / a;
@@ -44,6 +47,6 @@ public class BuyTwo {
                 counter++;
             }
         }
-        System.out.println(counter);
+        return counter;
     }
 }
