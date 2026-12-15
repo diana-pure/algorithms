@@ -42,6 +42,7 @@ public class Task472 {
                 maxPosition = i;
             }
         }
-        return maxPosition - minPosition - 1;
+        int differ = maxPosition > minPosition ? maxPosition - minPosition : minPosition - maxPosition;
+        return differ - 1;
     }
 }
