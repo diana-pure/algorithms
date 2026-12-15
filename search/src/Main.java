@@ -1,4 +1,5 @@
 void main() {
 //    BinarySearch.search();
-    CafesOnRoad.readAndRun();
+//    CafesOnRoad.readAndRun();
+    BuyTwo.howMany();
 }
