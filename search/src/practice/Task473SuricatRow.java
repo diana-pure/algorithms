@@ -29,7 +29,7 @@ import java.util.Scanner;
  * 3
  */
 
-public class SuricatRow {
+public class Task473SuricatRow {
     public static void read() {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();

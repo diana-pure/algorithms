@@ -1,9 +1,6 @@
 package leetcode;
 
-import practice.SuricatRow;
 import practice.leetcode.SearchInsertPosition;
-
-import java.util.Arrays;
 
 public class SearchInsertPositionTest {
 
