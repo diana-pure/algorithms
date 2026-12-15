@@ -1,6 +1,6 @@
-import binary.CafesOnRoad;
+import binary.Task451CafesOnRoad;
 
-public class CafeOnRoadTest {
+public class Task451CafesOnRoadTest {
 
     public static void main(String[] args) {
         test5();
@@ -12,7 +12,7 @@ public class CafeOnRoadTest {
         int m = 3;
         int[] cafes = new int[]{6, 3, 12};
         long start = System.currentTimeMillis();
-        var res = CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
+        var res = Task451CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
         System.out.println("time: " + (System.currentTimeMillis() - start) + "ms");
         if (res) {
             System.out.println("YES");
@@ -27,7 +27,7 @@ public class CafeOnRoadTest {
         int m = 1;
         int[] cafes = new int[]{6, 3, 12};
         long start = System.currentTimeMillis();
-        var dd = CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
+        var dd = Task451CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
         System.out.println("time: " + (System.currentTimeMillis() - start) + "ms");
         if (dd) {
             System.out.println("YES");
@@ -42,7 +42,7 @@ public class CafeOnRoadTest {
         int m = 3;
         int[] cafes = new int[]{};
         long start = System.currentTimeMillis();
-        var dd = CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
+        var dd = Task451CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
         System.out.println("time: " + (System.currentTimeMillis() - start) + "ms");
         if (dd) {
             System.out.println("YES");
@@ -57,7 +57,7 @@ public class CafeOnRoadTest {
         int m = 1;
         int[] cafes = new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9};
         long start = System.currentTimeMillis();
-        var dd = CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
+        var dd = Task451CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
         System.out.println("time: " + (System.currentTimeMillis() - start) + "ms");
         if (dd) {
             System.out.println("YES");
@@ -72,7 +72,7 @@ public class CafeOnRoadTest {
         int m = 1;
         int[] cafes = new int[]{2, 3, 4, 5, 6, 7, 8, 9};
         long start = System.currentTimeMillis();
-        var dd = CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
+        var dd = Task451CafesOnRoad.calcPossibilityToBuildCafes(n, k, m, cafes);
         System.out.println("time: " + (System.currentTimeMillis() - start) + "ms");
         if (dd) {
             System.out.println("YES");

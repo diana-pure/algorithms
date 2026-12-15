@@ -20,7 +20,7 @@ import java.util.Scanner;
  * Sample Output:
  * 2
  */
-public class CafesOnRoadBinarySearch {
+public class Task452CafesOnRoadBinarySearch {
 
     public static void readAndRun() {
         try (Scanner scanner = new Scanner(System.in)) {

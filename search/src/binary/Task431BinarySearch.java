@@ -19,7 +19,7 @@ import java.util.Scanner;
  * 3
  * 3 0 9
  */
-public class BinarySearch {
+public class Task431BinarySearch {
 
     public static void search() {
         int[] input;

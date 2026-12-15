@@ -21,7 +21,7 @@ import java.util.Scanner;
  * Sample Output:
  * YES
  */
-public class CafesOnRoad {
+public class Task451CafesOnRoad {
 
     public static void readAndRun() {
         try (Scanner scanner = new Scanner(System.in)) {
