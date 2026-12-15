@@ -35,15 +35,32 @@ public class Task474WeekMaxWeekends {
         System.out.println(result);
     }
 
-    public static int run(int year, int workTotal, int work) {
-        if (year == workTotal) {
+    public static int run(int yearDays, int workDaysTotal, int workDaysInWeek) {
+        if (yearDays == workDaysTotal) {
             return 0;
         }
-        int holidays = 0;
-        int minWeeks = workTotal / work;
-        int workTail = workTotal % work;
-        int longWeek = (year - workTail) / minWeeks;
-        holidays = longWeek - work;
-        return holidays;
+        int lower = 0;
+        int upper = yearDays - workDaysTotal;
+        do {
+            int middle = lower + (upper - lower) / 2;
+            int c = checkHolidays(yearDays, workDaysTotal, workDaysInWeek, middle);
+            if (c == 0) {
+                break;
+            }
+            if (c < 0) {
+                upper = middle - 1;
+            }
+            if (c > 0) {
+                lower = middle + 1;
+            }
+        } while (lower <= upper);
+        return upper;
+    }
+
+    public static int checkHolidays(int yearDays, int workDaysTotal, int workDaysInWeek, int holidayDaysInWeek) {
+        int fullWeeksInYear = yearDays / (workDaysInWeek + holidayDaysInWeek);
+        int yearTailDays = yearDays % (workDaysInWeek + holidayDaysInWeek);
+        int workTailDays = workDaysTotal - workDaysInWeek * fullWeeksInYear;
+        return yearTailDays - workTailDays;
     }
 }
