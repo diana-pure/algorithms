@@ -3,14 +3,8 @@ package practice;
 import java.util.Scanner;
 
 /**
- * В некотором государстве год состоит из
- * N
- * N дней, причём неделя состоит из
- * w
- * w подряд идущих рабочих дней. Профсоюзы требуют, чтобы после
- * w
- * w рабочих дней было добавлено
- * h
+ * В некотором государстве год состоит из N дней, причём неделя состоит из
+ * w подряд идущих рабочих дней. Профсоюзы требуют, чтобы после w рабочих дней было добавлено
  * h выходных дней, тем самым неделя будет состоять из w+h дней – сначала w рабочих дней, затем h выходных, снова w
  * рабочих дней, затем h выходных и т.д. Последняя неделя может быть неполной (если N не делится на w+h), тогда в
  * неполной неделе сначала идут рабочие дни (не более w), затем выходные.
@@ -42,17 +36,13 @@ public class Task474WeekMaxWeekends {
         long lower = 0;
         long upper = yearDays - workDaysTotal;
         do {
-            long middle = lower + (upper - lower) / 2;
-            long c = checkHolidays(yearDays, workDaysTotal, workDaysInWeek, middle);
-            if (c == 0) {
-                upper = middle;
-                break;
-            }
+            long guessHolidaysInWeekNumber = lower + (upper - lower) / 2;
+            long c = checkHolidays(yearDays, workDaysTotal, workDaysInWeek, guessHolidaysInWeekNumber);
             if (c < 0) {
-                upper = middle - 1;
+                upper = guessHolidaysInWeekNumber - 1;
             }
-            if (c > 0) {
-                lower = middle + 1;
+            if (c >= 0) {
+                lower = guessHolidaysInWeekNumber + 1;
             }
         } while (lower <= upper);
         return upper;
@@ -68,15 +58,3 @@ public class Task474WeekMaxWeekends {
         return workingMore;
     }
 }
-
-//(4 + 1) + 4 + 1 + 4 + 1 + 4 + 1 + 4 + [1] -> 20 + 5
-//(4 + 2) + 4 + 2 + 4 + 2 + 4 + 2 + [1] -> 17 + 8
-//(4 + 3) + 4 + 3 + 4 + 3 + [4] -> 16 + 9
-//(4 + 4) + 4 + 4 + 4 + 4 + [1] -> 13 + 12
-
-//3 ok, 4 not ok
-
-// (4 + 5) + (4 + 5) + (4 + 3) -> 12 + 13
-// (4 + 4) + (4 + 4) + (4 + 4) + 1 -> 13 + 12
-// (4 + 3) + (4 + 3) + (4 + 3) + 4 -> 16 + 9
-// (4 + 2) + (4 + 2) + (4 + 2) + (4 + 2) + 1 -> 17 + 8
