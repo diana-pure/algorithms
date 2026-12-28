@@ -16,7 +16,7 @@ import java.util.Scanner;
  * 3
  */
 
-public class BuyTwo {
+public class Task471BuyTwo {
     public static void howMany() {
         Scanner sc = new Scanner(System.in);
         int s = sc.nextInt();

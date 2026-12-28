@@ -1,6 +1,6 @@
-import practice.BuyTwo;
+import practice.Task471BuyTwo;
 
-public class BuyTwoTest {
+public class Task471BuyTwoTest {
 
     public static void main(String[] args) {
 //        test1();
@@ -12,7 +12,7 @@ public class BuyTwoTest {
         int a = 1;
         int b = 1;
         long expected = 3L;
-        var result = BuyTwo.howMany(s, a, b);
+        var result = Task471BuyTwo.howMany(s, a, b);
         System.out.println("result == expected: " + (expected == result));
     }
 
@@ -21,7 +21,7 @@ public class BuyTwoTest {
         int a = 1;
         int b = 2;
         long expected = 2L;
-        var result = BuyTwo.howMany(s, a, b);
+        var result = Task471BuyTwo.howMany(s, a, b);
         System.out.println("result == expected: " + (expected == result));
     }
 }

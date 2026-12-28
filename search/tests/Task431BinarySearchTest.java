@@ -1,9 +1,9 @@
-import binary.BinarySearch;
+import binary.Task431BinarySearch;
 
 import java.util.Arrays;
 import java.util.Random;
 
-public class BinarySearchTest {
+public class Task431BinarySearchTest {
 
     public static void main(String[] args) {
 //        test1();
@@ -15,7 +15,7 @@ public class BinarySearchTest {
         int[] test = new int[]{3, 0, 9};
         int[] expected = new int[]{3, 5, 0};
         long start = System.currentTimeMillis();
-        var result = BinarySearch.binarySearch(input, test);
+        var result = Task431BinarySearch.binarySearch(input, test);
         System.out.println("time: " + (System.currentTimeMillis() - start) + "ms");
     }
 
@@ -34,7 +34,7 @@ public class BinarySearchTest {
         }
 
         long start = System.currentTimeMillis();
-        var result = BinarySearch.binarySearch(input, test);
+        var result = Task431BinarySearch.binarySearch(input, test);
         System.out.println("time: " + (System.currentTimeMillis() - start) + "ms");
     }
 }

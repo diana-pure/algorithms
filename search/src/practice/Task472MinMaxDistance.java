@@ -15,7 +15,7 @@ import java.util.Scanner;
  * Output sample
  * 0
  */
-public class Task472 {
+public class Task472MinMaxDistance {
 
     public static void read() {
         Scanner sc = new Scanner(System.in);
